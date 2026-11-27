@@ -12,15 +12,10 @@ class Solution {
 public:
     ListNode* insertGreatestCommonDivisors(ListNode* head) {
         if(head->next==nullptr) return head;
-        ListNode* currNode=head;
-        ListNode* nextNode=head->next;
-        while(nextNode!=nullptr){
-            ListNode* newNode=new ListNode(__gcd(currNode->val,nextNode->val));
-            currNode->next=newNode;
-            newNode->next=nextNode;
-            currNode=nextNode;
-            nextNode=nextNode->next;
-        }
+        ListNode* nextNode=insertGreatestCommonDivisors(head->next);
+        ListNode* newNode=new ListNode(__gcd(head->val,nextNode->val));
+        head->next=newNode;
+        newNode->next=nextNode;
         return head;
     }
 };
