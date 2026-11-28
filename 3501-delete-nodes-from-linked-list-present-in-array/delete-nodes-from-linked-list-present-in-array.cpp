@@ -15,7 +15,7 @@ public:
         for(int num:nums){
             s.insert(num);
         }
-        while(s.find(head->val)!=s.end()){
+        while(head!=nullptr && s.find(head->val)!=s.end()){
             head=head->next;
         }
         ListNode* curr=head;
