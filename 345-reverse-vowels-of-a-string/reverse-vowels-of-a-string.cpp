@@ -4,17 +4,17 @@ public:
         return (ch=='a' || ch=='A' || ch=='e' || ch=='E' || ch=='i' || ch=='I' || ch=='o' || ch=='O' || ch=='u' || ch=='U');
     }
     string reverseVowels(string s) {
-        stack<char> st;
-        for(int i=0;i<s.length();i++){
-            if(isVowel(s[i])){
-                st.push(s[i]);
-            }
-        }
-
-        for(int i=0;i<s.length();i++){
-            if(isVowel(s[i])){
-                s[i]=st.top();
-                st.pop();
+        int i=0;
+        int j=s.length()-1;
+        while(i<j){
+            while(i<j && !isVowel(s[i])) i++;
+            while(i<j && !isVowel(s[j])) j--;
+            if(i<j){
+                char ch=s[i];
+                s[i]=s[j];
+                s[j]=ch;
+                i++;
+                j--;
             }
         }
         return s;
